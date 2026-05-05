@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEasy - Online Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('home')">🛍️ ShopEasy</div>
+    <div class="nav-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('products')">Products</a>
+      <a onclick="showPage('cart')" class="cart-link">
+        🛒 Cart <span id="cart-count" class="cart-badge">0</span>
+      </a>
+      <span id="nav-auth">
+        <a onclick="showPage('login')">Login</a>
+        <a onclick="showPage('register')">Register</a>
+      </span>
+      <span id="nav-user" style="display:none">
+        <a onclick="showPage('orders')">My Orders</a>
+        <a onclick="logout()" class="btn-logout">Logout</a>
+      </span>
+    </div>
+  </nav>
+
+  <!-- PAGES -->
+  <main id="app">
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page">
+      <section class="hero">
+        <h1>Welcome to ShopEasy</h1>
+        <p>Discover amazing products at great prices</p>
+        <button onclick="showPage('products')" class="btn-primary">Shop Now</button>
+      </section>
+      <section class="featured">
+        <h2>Featured Products</h2>
+        <div id="featured-products" class="product-grid"></div>
+      </section>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="page-products" class="page" style="display:none">
+      <div class="page-header">
+        <h2>All Products</h2>
+        <div class="filters">
+          <input type="text" id="search-input" placeholder="Search products..." oninput="filterProducts()" />
+          <select id="category-filter" onchange="filterProducts()">
+            <option value="">All Categories</option>
+            <option>Electronics</option>
+            <option>Footwear</option>
+            <option>Kitchen</option>
+            <option>Bags</option>
+            <option>Accessories</option>
+            <option>Sports</option>
+            <option>Home</option>
+          </select>
+        </div>
+      </div>
+      <div id="products-grid" class="product-grid"></div>
+    </div>
+
+    <!-- PRODUCT DETAIL PAGE -->
+    <div id="page-product-detail" class="page" style="display:none">
+      <div id="product-detail-content"></div>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="page-cart" class="page" style="display:none">
+      <h2>Your Cart</h2>
+      <div id="cart-content"></div>
+    </div>
+
+    <!-- CHECKOUT PAGE -->
+    <div id="page-checkout" class="page" style="display:none">
+      <h2>Checkout</h2>
+      <div class="checkout-layout">
+        <div class="checkout-form-section">
+          <h3>Shipping Address</h3>
+          <form id="checkout-form" onsubmit="placeOrder(event)">
+            <input type="text" id="addr-name" placeholder="Full Name" required />
+            <input type="text" id="addr-street" placeholder="Street Address" required />
+            <input type="text" id="addr-city" placeholder="City" required />
+            <input type="text" id="addr-zip" placeholder="ZIP Code" required />
+            <input type="text" id="addr-country" placeholder="Country" required />
+            <div id="checkout-error" class="error-msg"></div>
+            <button type="submit" class="btn-primary">Place Order</button>
+          </form>
+        </div>
+        <div class="checkout-summary">
+          <h3>Order Summary</h3>
+          <div id="checkout-items"></div>
+          <div class="order-total">
+            Total: <strong id="checkout-total">$0.00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS PAGE -->
+    <div id="page-orders" class="page" style="display:none">
+      <h2>My Orders</h2>
+      <div id="orders-content"></div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="page-login" class="page auth-page" style="display:none">
+      <div class="auth-card">
+        <h2>Login</h2>
+        <form onsubmit="login(event)">
+          <input type="email" id="login-email" placeholder="Email" required />
+          <input type="password" id="login-password" placeholder="Password" required />
+          <div id="login-error" class="error-msg"></div>
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+        <p>Don't have an account? <a onclick="showPage('register')">Register</a></p>
+      </div>
+    </div>
+
+    <!-- REGISTER PAGE -->
+    <div id="page-register" class="page auth-page" style="display:none">
+      <div class="auth-card">
+        <h2>Create Account</h2>
+        <form onsubmit="register(event)">
+          <input type="text" id="reg-name" placeholder="Full Name" required />
+          <input type="email" id="reg-email" placeholder="Email" required />
+          <input type="password" id="reg-password" placeholder="Password (min 6 chars)" minlength="6" required />
+          <div id="register-error" class="error-msg"></div>
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+        <p>Already have an account? <a onclick="showPage('login')">Login</a></p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "name": "Wireless Headphones",
+    "price": 59.99,
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
+    "description": "High quality wireless headphones with noise cancellation and 20hr battery life.",
+    "stock": 15
+  },
+  {
+    "id": "2",
+    "name": "Running Shoes",
+    "price": 89.99,
+    "category": "Footwear",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+    "description": "Lightweight and comfortable running shoes perfect for daily workouts.",
+    "stock": 20
+  },
+  {
+    "id": "3",
+    "name": "Coffee Maker",
+    "price": 45.00,
+    "category": "Kitchen",
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400",
+    "description": "Brew the perfect cup every morning with this easy-to-use coffee maker.",
+    "stock": 10
+  },
+  {
+    "id": "4",
+    "name": "Backpack",
+    "price": 39.99,
+    "category": "Bags",
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400",
+    "description": "Durable and spacious backpack with multiple compartments for everyday use.",
+    "stock": 25
+  },
+  {
+    "id": "5",
+    "name": "Sunglasses",
+    "price": 29.99,
+    "category": "Accessories",
+    "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400",
+    "description": "Stylish UV400 sunglasses for all-day eye protection.",
+    "stock": 30
+  },
+  {
+    "id": "6",
+    "name": "Smartwatch",
+    "price": 129.99,
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400",
+    "description": "Track your fitness, notifications, and more with this sleek smartwatch.",
+    "stock": 8
+  },
+  {
+    "id": "7",
+    "name": "Yoga Mat",
+    "price": 24.99,
+    "category": "Sports",
+    "image": "https://images.unsplash.com/photo-1601925228008-f5e4c5e5b8e4?w=400",
+    "description": "Non-slip eco-friendly yoga mat for home or gym workouts.",
+    "stock": 18
+  },
+  {
+    "id": "8",
+    "name": "Desk Lamp",
+    "price": 34.99,
+    "category": "Home",
+    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400",
+    "description": "LED desk lamp with adjustable brightness and USB charging port.",
+    "stock": 12
+  }
+]
